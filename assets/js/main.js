@@ -670,7 +670,7 @@ function sendViaWhatsApp() {
   const message = document.getElementById('userMessage').value.trim();
 
   if (!message) {
-    alert("Kripya apna project message likhein!");
+    alert("Please enter your project brief or message before sending.");
     return;
   }
 
