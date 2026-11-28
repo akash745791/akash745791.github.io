@@ -8,11 +8,15 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://akashraiportfolio.in/assets/images/akash_profile_0.jpeg</image:loc>
-      <image:title>Akash Rai — Software Developer &amp; AI Builder</image:title>
+      <image:title>Akash Rai Prayagraj — Software Developer &amp; AI Builder</image:title>
     </image:image>
     <image:image>
       <image:loc>https://akashraiportfolio.in/assets/images/akash_hero_cinematic_rim.png</image:loc>
-      <image:title>Akash Rai Official Portfolio Portrait</image:title>
+      <image:title>Akash Rai Prayagraj Official Portfolio Portrait</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akashraiportfolio.in/assets/images/akash_logo_192.png</image:loc>
+      <image:title>Akash Rai Site Logo</image:title>
     </image:image>
   </url>
   <url>
