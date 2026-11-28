@@ -211,6 +211,17 @@ button {
   color: var(--text-pure);
 }
 
+.brand-avatar-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--red-neon);
+  box-shadow: 0 0 14px rgba(229, 9, 20, 0.4);
+  flex-shrink: 0;
+  display: block;
+}
+
 .brand-badge {
   display: inline-flex;
   align-items: center;

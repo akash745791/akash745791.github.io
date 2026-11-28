@@ -737,7 +737,7 @@ function handleTerminalCommand(e) {
     terminalOutput.scrollTop = terminalOutput.scrollHeight;
   };
 
-  addLine(`<span style="color:#64748b;">ashwa@core:~$</span> ${cmd}`);
+  addLine(`<span style="color:#64748b;">akash@portfolio:~$</span> ${cmd}`);
 
   switch (cmd) {
     case 'help':

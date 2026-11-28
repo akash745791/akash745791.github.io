@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://akashraiportfolio.in/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://akashraiportfolio.in/assets/images/akash_profile_0.jpeg</image:loc>
+      <image:title>Akash Rai — Software Developer &amp; AI Builder</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akashraiportfolio.in/assets/images/akash_hero_cinematic_rim.png</image:loc>
+      <image:title>Akash Rai Official Portfolio Portrait</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://akashraiportfolio.in/assets/docs/Akash_Rai_Resume.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
