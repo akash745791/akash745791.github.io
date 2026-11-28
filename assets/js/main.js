@@ -254,10 +254,19 @@ filterButtons.forEach(btn => {
 // ================= 5. INTERACTIVE SPLIT SLIDER ("FROM RAW. TO REAL.") =================
 const sliderBox = document.getElementById('sliderComparisonBox');
 const sliderRealLayer = document.getElementById('sliderRealLayer');
+const sliderRealInner = document.getElementById('sliderRealInner');
 const sliderHandle = document.getElementById('sliderHandle');
 
 if (sliderBox && sliderRealLayer && sliderHandle) {
   let isDragging = false;
+
+  function syncSliderInnerWidth() {
+    if (sliderRealInner && sliderBox.clientWidth > 0) {
+      sliderRealInner.style.width = `${sliderBox.clientWidth}px`;
+    }
+  }
+  syncSliderInnerWidth();
+  window.addEventListener('resize', syncSliderInnerWidth);
 
   function updateSliderPosition(clientX) {
     const rect = sliderBox.getBoundingClientRect();
@@ -316,56 +325,56 @@ const projectData = {
     ],
     tech: ["Python 3", "PySide6", "ElevenLabs API", "Google Gemini API", "OpenCV Vision", "Windows API"],
     actions: [
-      { label: "Watch Live Video Reel ▶", url: "javascript:openShowreelModal()", primary: true },
+      { label: "Watch Architecture Video Reel ▶", url: "javascript:openShowreelModal()", primary: true },
       { label: "Discuss Architecture ↗", url: "#contact", primary: false }
     ]
   },
   weather: {
     title: "ASHWA Weather AI // Atmospheric Intelligence",
-    category: "Live Production Web App • Geolocation HUD",
+    category: "Live Web App • Geolocation HUD",
     image: "assets/projects/ashwa_weather.jpg",
-    description: "A live atmospheric intelligence web app built under the ASHWA design system. Provides instant GPS auto-detection, search across Indian cities, UV index radiation analysis, wind direction compass, and automated AI summary of daily conditions.",
+    description: "Live atmospheric intelligence web app deployed on Netlify. Solves quick local weather lookup with GPS auto-detection, Indian city/state search, UV index analysis, wind direction compass, and AI-styled daily condition summaries.",
     highlights: [
-      "Direct integration with Open-Meteo High-Resolution Atmospheric API (zero API key limits)",
-      "Automatic HTML5 browser geolocation detection with fallback search",
-      "Dynamic 24-hour and 7-day predictive temperature charts",
-      "Futuristic Cyberpunk / ASHWA HUD design language with zero layout shift"
+      "Direct integration with Open-Meteo Atmospheric API (no API key limits)",
+      "Automatic HTML5 browser geolocation detection with instant city search fallback",
+      "Dynamic 24-hour and 7-day temperature & precipitation forecasts",
+      "Responsive HUD design live on ashwa-weather.netlify.app"
     ],
-    tech: ["JavaScript ES6", "Open-Meteo API", "HTML5 Geolocation", "CSS3 Animations", "Netlify Edge"],
+    tech: ["JavaScript ES6", "Open-Meteo API", "HTML5 Geolocation", "CSS3", "Netlify"],
     actions: [
       { label: "Launch Live Web App ↗", url: "https://ashwa-weather.netlify.app/", primary: true }
     ]
   },
   gyaanzo: {
-    title: "Gyaanzo // Student Super-App",
-    category: "EdTech Platform • AI Learning Assistant",
+    title: "Gyaanzo // Student Super-App (In Development)",
+    category: "EdTech Platform • AI Study Assistant",
     image: "assets/projects/gyaanzo_superapp.jpg",
-    description: "Production-grade, all-in-one student super-app engineered specifically for Indian university students. Solves the chronic issue of outdated and unverified course materials by enforcing strict official gazette citations alongside Google Gemini AI tutoring.",
+    description: "Built for Indian university students to solve fragmented and outdated study materials by mapping structured course units directly to official syllabus references alongside AI-assisted study Q&A.",
     highlights: [
-      "Complete Curriculum Tree: Education Level → Institution → Programme → Term → Subject → Gazette Units",
-      "100% verified syllabus unit verification with official university gazette source URLs",
-      "Interactive AI Study Buddy powered by Google Gemini (gemini-3.8-flash)",
-      "Supabase PostgreSQL backend with Row-Level Security (RLS) and Next.js App Router"
+      "Complete Curriculum Tree: Education Level → Institution → Programme → Term → Subject → Official Units",
+      "Structured syllabus unit verification paired with official university references",
+      "Interactive AI Study Assistant powered by Google Gemini API (@google/genai)",
+      "Supabase PostgreSQL backend with Next.js App Router, Tailwind CSS & jsPDF exports"
     ],
-    tech: ["Next.js 14", "TypeScript", "Supabase", "PostgreSQL", "Google Gemini API", "Tailwind CSS"],
+    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "@google/genai", "Tailwind CSS"],
     actions: [
-      { label: "Contact for Demo", url: "#contact", primary: true }
+      { label: "Request Live Walkthrough", url: "#contact", primary: true }
     ]
   },
   legal: {
-    title: "The Legal Forum // Enterprise Legal Platform",
-    category: "Legal Tech • High Court Enterprise Portal",
+    title: "The Legal Forum // Legal Tech Portal (Prototype)",
+    category: "Legal Tech • Admin & Consultancy UI",
     image: "assets/projects/the_legal_forum.jpg",
-    description: "Comprehensive digital portal and administrative suite designed for practicing High Court advocates and corporate business consultants. Covers end-to-end statutory services, contract drafting, and shopkeeper legal defense.",
+    description: "Digital consultancy portal prototype designed for practicing High Court advocates and business advisors to organize statutory compliance services, contracts, and business case workflows.",
     highlights: [
-      "Custom business protection modules for retail shop owners & SMEs",
-      "High Court writ petition and litigation case tracking portal",
-      "Document vault with enterprise-grade client confidentiality",
-      "Accessible, high-contrast typography designed for legal readability"
+      "Dedicated legal consultancy modules tailored for retail businesses & SMEs",
+      "Structured litigation case status and documentation layout",
+      "Clean, high-contrast typography engineered for legal document readability",
+      "Built on Next.js and Tailwind CSS responsive architecture"
     ],
-    tech: ["Next.js", "Tailwind CSS", "Enterprise Admin", "Litigation Tracker", "Vercel"],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     actions: [
-      { label: "Contact for Access", url: "#contact", primary: true }
+      { label: "Request Walkthrough", url: "#contact", primary: true }
     ]
   },
   technova: {
@@ -423,7 +432,7 @@ function openProjectModal(key) {
 
     <div style="display:flex; gap:1rem; border-top:1px solid var(--border-subtle); padding-top:1.25rem;">
       ${data.actions.map(a => `
-        <a href="${a.url}" ${a.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="${a.primary ? 'btn-primary-hero' : 'btn-secondary-hero'}" style="font-size:0.82rem; padding:10px 20px;">
+        <a href="${a.url}" ${a.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="closeProjectModal()"'} class="${a.primary ? 'btn-primary-hero' : 'btn-secondary-hero'}" style="font-size:0.82rem; padding:10px 20px;">
           ${a.label}
         </a>
       `).join('')}
@@ -449,14 +458,26 @@ if (projectModal) {
 
 // ================= SHOWREEL MODAL =================
 const showreelModal = document.getElementById('showreelModal');
+const ashwaVideoPlayer = document.getElementById('ashwaVideoPlayer');
+
 function openShowreelModal() {
+  if (projectModal && projectModal.classList.contains('open')) {
+    projectModal.classList.remove('open');
+  }
   if (showreelModal) {
     showreelModal.classList.add('open');
+    if (ashwaVideoPlayer) {
+      ashwaVideoPlayer.currentTime = 0;
+      ashwaVideoPlayer.play().catch(() => {});
+    }
     audio.playClick();
   }
 }
 
 function closeShowreelModal() {
+  if (ashwaVideoPlayer) {
+    ashwaVideoPlayer.pause();
+  }
   if (showreelModal) {
     showreelModal.classList.remove('open');
     audio.playClick();
@@ -486,33 +507,33 @@ const credentialData = {
     tag: "OFFICIAL TECHNICAL CERTIFICATION",
     year: "2024 — 2025",
     authority: "Government Hospital Technical Systems & Patient Records Division",
-    description: "Formally certified and deployed in managing high-volume patient databases, digital record validation, clinical information reporting, and computer operations with zero tolerance for data discrepancy.",
+    description: "Formally certified in managing patient databases, digital record validation, clinical reporting, and computer systems operations with consistent accuracy.",
     competencies: [
-      "High-throughput relational data entry & real-time record reconciliation",
+      "Structured patient data entry & real-time digital record reconciliation",
       "Confidential patient database handling under strict administrative privacy protocols",
-      "Operating hardware systems, backup routines, and administrative digital reporting",
-      "Demonstrated 100% precision with zero data error margins across full tenure"
+      "Operating hospital hardware systems, backup routines, and digital reporting",
+      "Consistent accuracy across clinical and administrative record workflows"
     ],
     status: "Verified Official Record"
   },
   shuats_bca: {
     title: "Bachelor of Computer Applications (BCA)",
     tag: "UNIVERSITY HIGHER EDUCATION RECORD",
-    year: "2026 — Present (Enrolled)",
+    year: "2026 — Present (1st Semester)",
     authority: "SHUATS / VIAET (Sam Higginbottom University of Agriculture, Technology & Sciences), Prayagraj, UP",
-    description: "Currently pursuing professional university degree in Computer Applications at VIAET, focusing on algorithms, object-oriented programming in Python, database engineering, and artificial intelligence architectures.",
+    description: "Currently in 1st Semester of Computer Applications at VIAET, focusing on algorithms, object-oriented programming in Python, database engineering, and artificial intelligence fundamentals.",
     competencies: [
       "Data Structures & Algorithmic Foundations",
       "Python Software Engineering & Computer Vision Implementation",
       "Relational Database Management Systems (RDBMS & SQL)",
       "Web Architecture, Modern Frameworks & Full-Stack Deployment"
     ],
-    status: "Active Full-Time Student (1st Semester)"
+    status: "1st Semester In Progress"
   },
   class_monitor: {
     title: "Elected Class Monitor & Student Leadership",
-    tag: "LEADERSHIP & RESPONSIBILITY RECORD",
-    year: "2021 — 2023",
+    tag: "SCHOOL LEADERSHIP & RESPONSIBILITY RECORD",
+    year: "9th – 11th Standard",
     authority: "Janta Inter College, Ramkola, Kushinagar (UP Board)",
     description: "Served continuously as elected Class Monitor across 9th, 10th, and 11th standards. Entrusted with student discipline, institutional coordination, attendance records, and bridging communication between faculty and peers.",
     competencies: [
@@ -521,18 +542,18 @@ const credentialData = {
       "Liaison between senior teachers, principal office, and classroom students",
       "Self-directed learning in technology and computer basics alongside academics"
     ],
-    status: "Honorable Leadership History"
+    status: "Verified School Leadership Record"
   },
   up_board: {
     title: "UP Board Intermediate & High School Certifications",
     tag: "SECONDARY & HIGHER SECONDARY BOARD CREDENTIALS",
-    year: "2022 — 2024",
-    authority: "Uttar Pradesh Madhyamik Shiksha Parishad (UPMSP) & Janta Inter College",
-    description: "Completed Intermediate (12th Standard, 2024) and High School (10th Standard, 2022) with foundation in mathematics, Hindi, English, and sciences, leading directly into Bachelor of Computer Applications.",
+    year: "UPMSP Completed",
+    authority: "Uttar Pradesh Madhyamik Shiksha Parishad (UPMSP) & Janta Inter College, Ramkola",
+    description: "Completed High School (10th Standard) and Intermediate (12th Standard) board education with foundations in mathematics, Hindi, English, and sciences prior to pursuing BCA.",
     competencies: [
-      "Intermediate Schooling Completion (UP Board)",
+      "High School (10th) & Intermediate (12th) Board Completion (UPMSP)",
       "Foundational analytical reasoning, mathematics, and communication",
-      "Transitioned directly into software ventures (Technova Studio) & higher computer education"
+      "Transitioned directly into technical operations & higher computer education"
     ],
     status: "Completed & Board Certified"
   }
@@ -721,7 +742,15 @@ window.addEventListener('keydown', (e) => {
     if (ashwaTerminalModal && ashwaTerminalModal.classList.contains('open')) {
       toggleAshwaTerminal();
     }
-    closeProjectModal();
+    if (projectModal && projectModal.classList.contains('open')) {
+      closeProjectModal();
+    }
+    if (showreelModal && showreelModal.classList.contains('open')) {
+      closeShowreelModal();
+    }
+    if (credentialModal && credentialModal.classList.contains('open')) {
+      closeCredentialModal();
+    }
   }
 });
 
@@ -755,12 +784,12 @@ function handleTerminalCommand(e) {
 
     case 'projects':
       addLine(`
-        DEPLOYED PLATFORMS (5):<br>
-        1. ASHWA AI Desktop System (Python, PySide6, ElevenLabs, Gemini API)<br>
-        2. ASHWA Weather AI (https://ashwa-weather.netlify.app/)<br>
-        3. Gyaanzo Student Super-App (Next.js, Supabase, Gemini AI)<br>
-        4. The Legal Forum (High Court Enterprise Platform)<br>
-        5. Technova Studio Web (https://github.com/akash745791/technova-studio-web.git)
+        CORE PROJECTS (5):<br>
+        1. ASHWA AI Desktop System (Desktop Build: Python, PySide6, ElevenLabs, Gemini API)<br>
+        2. ASHWA Weather AI (Live App: https://ashwa-weather.netlify.app/)<br>
+        3. Gyaanzo Student Super-App (In Development: Next.js, Supabase, @google/genai)<br>
+        4. The Legal Forum (Prototype: Next.js, Tailwind CSS Legal Portal)<br>
+        5. Technova Studio Web (Open-Source: https://github.com/akash745791/technova-studio-web.git)
       `);
       break;
 
@@ -768,18 +797,18 @@ function handleTerminalCommand(e) {
       addLine(`
         TECHNICAL MATRIX:<br>
         &bull; Languages: Python 3, JavaScript (ES6+), TypeScript, HTML5, CSS3, SQL<br>
-        &bull; Frameworks: Next.js 14/15, React, Tailwind CSS, PySide6<br>
+        &bull; Frameworks: Next.js (App Router), React, Tailwind CSS, PySide6<br>
         &bull; Databases: PostgreSQL, Supabase, SQLite<br>
-        &bull; AI & Vision: Google Gemini API, OpenCV, Mediapipe, Voice AI
+        &bull; AI & Vision: Google Gemini API (@google/genai), OpenCV, ElevenLabs Voice AI
       `);
       break;
 
     case 'about':
       addLine(`
         AKASH RAI // BIO:<br>
-        &bull; BCA Student (1st Semester), SHUATS / VIAET Prayagraj<br>
+        &bull; BCA Student (1st Semester in Progress), SHUATS / VIAET Prayagraj<br>
         &bull; Founder at Technova Studio<br>
-        &bull; Certified Data Operator (Government Hospital Systems)<br>
+        &bull; Certified Data Operator (Government Hospital Systems, 2024–2025)<br>
         &bull; Location: Prayagraj, Uttar Pradesh, India
       `);
       break;
@@ -788,7 +817,7 @@ function handleTerminalCommand(e) {
       addLine(`
         COMMUNICATION CHANNELS:<br>
         &bull; Email: akashrairai9198852680@gmail.com<br>
-        &bull; Phone / WhatsApp: +91 7457912227 / 9214133787<br>
+        &bull; WhatsApp / Phone: +91 7457912227<br>
         &bull; LinkedIn: https://www.linkedin.com/in/akash-rai-04a779297<br>
         &bull; GitHub: https://github.com/akash745791
       `);
